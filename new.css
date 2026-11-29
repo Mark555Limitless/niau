@@ -12,3 +12,5 @@
 .dialog-close{z-index:10}
 .outfit-photo{aspect-ratio:2/3}.detail-image{aspect-ratio:auto;max-height:none;height:auto;display:block}.tagged-photo{width:100%}@media(max-width:700px){.detail-image{aspect-ratio:auto;max-height:none;height:auto}}
 .install-mobile{display:none}@media(max-width:700px){.header{gap:10px}.install-mobile{display:block;margin-left:auto;border:0;background:#e7eddd;color:#435740;border-radius:5px;padding:8px;font-size:10px}.post-mobile{margin-left:0}}
+
+.hero-image{display:block}.hero-image:focus-visible{outline:3px solid #778c4b;outline-offset:4px}
