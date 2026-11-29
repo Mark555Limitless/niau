@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mark555limitless.github.io/niau/sitemap.xml
