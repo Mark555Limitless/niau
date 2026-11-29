@@ -3,7 +3,7 @@ const tags=['低身長','高身長','ぽっちゃり','華奢','お腹まわり'
 // Sample data follows the observed prototype; colour and season are illustrative labels.
 const people=[
 ['みのり','minori_148',148,'女性',[0,5],1],['ゆうた','yuta_style',160,'男性',[0],2],['さき','saki.room',163,'女性',[2,10],3],['けんじ','kenji_daily',174,'男性',[2,4],4],['あや','aya_174',174,'女性',[1,8],5],['たくみ','takumi_t',171,'男性',[3,9],6],['まい','mai_wear',156,'女性',[7,6],7],['りょう','ryo_vzone',166,'男性',[5,11],8],['なつみ','natsumi_n',158,'女性',[12,4],9],['しょう','sho_183',183,'男性',[1,3],10],['ちひろ','chihiro_c',150,'女性',[0,2],11],['まさお','masao_47',163,'男性',[0,4],12],['ひかる','hikaru_mode',158,'どちらでもない',[0,3],13],['なぎさ','nagisa_176',176,'どちらでもない',[1,8],14]
-].map(([name,handle,height,gender,t,number])=>({id:`p${String(number).padStart(2,'0')}`,name,handle,height,gender,traits:t.map(i=>traits[i]),avatar:number===8?'img/p08-reference.jpg':`img/p${String(number).padStart(2,'0')}.jpg`}));
+].map(([name,handle,height,gender,t,number])=>({id:`p${String(number).padStart(2,'0')}`,name,handle,height,gender,traits:t.map(i=>traits[i]),avatar:`img/p${String(number).padStart(2,'0')}.jpg`}));
 const sample=[
 [['','ハイウエスト','靴とパンツ同色',842,'ベージュ一色で縦長見えを狙いました🤎'],['-c','クロップド丈アウター','ハイウエストデニム',677,'ハイウエストデニムで脚までまっすぐ一本のライン'],['-b','同系色の縦ライン','パンツと同色の靴',512,'ネイビー一色でオフィスにもなじむ縦長見え']],
 [['','短め丈ジャケット','',530,'短め丈ジャケットで脚長効果。厚底で底上げも地味に効いてる'],['-c','厚底ローファー','',455,'紺のセットアップは厚底ローファーで外してます'],['-b','オールブラック','',398,'全身黒でまとめて、厚底でこっそり底上げ']],
@@ -20,7 +20,7 @@ const sample=[
 [['-d','ロング丈アウター','コートのボリューム感',529,'ロングトレンチを一枚羽織るだけで様になる'],['-b','明るいトップス×同色ボトム＆靴','オーバーサイズで厚み',456,'白シャツ×黒パンツでユニセックスにきれいめ'],['-c','ボクシー丈フーディー','ワイドシルエット',371,'パーカーにカーゴでラフな日のスタイル']],
 [['-d','全身ワイドの分量感','ゆったり羽織る',534,'グレー一色でまとめた日のコート羽織り'],['-b','ワイドパンツで分量','オーバーサイズジャケット',467,'オーバーサイズの黒ジャケットでゆるっと羽織る'],['-c','色を分けて分散','ノースリーブベスト',402,'ベストを重ねるだけで肩まわりが軽くなる']]
 ];
-const posts=people.flatMap((p,i)=>sample[i].map(([suffix,tip,tip2,likes,caption],j)=>({id:p.id+suffix,person:p.id,image:p.id==='p08'?`img/${p.id}${suffix}-reference.jpg`:`img/${p.id}${suffix}.jpg`,tips:[tip,tip2].filter(Boolean),likes,caption,traits:p.traits, style:i===0&&j===0?'きれいめ':'',season:i===0&&j===0?['春','秋']:[],color: i===0&&j===0?['ベージュ','白']:[], demo:true})));
+const posts=people.flatMap((p,i)=>sample[i].map(([suffix,tip,tip2,likes,caption],j)=>({id:p.id+suffix,person:p.id,image:`img/${p.id}${suffix}.jpg`,tips:[tip,tip2].filter(Boolean),likes,caption,traits:p.traits, style:i===0&&j===0?'きれいめ':'',season:i===0&&j===0?['春','秋']:[],color: i===0&&j===0?['ベージュ','白']:[], demo:true})));
 
 // Classification is a visual interpretation of the demonstration photos, not brand-provided metadata.
 const outfitLabels={
